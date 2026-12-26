@@ -1,0 +1,110 @@
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "omnifisco",
+    "version": "1.0.0",
+    "description": "Looks up Brazilian tax codes (NCM, CEST, cClassTrib), the IBS and CBS rules of the tax reform and official government acts, with the source.",
+    "author": {
+        "name": "Uranus",
+        "url": "https://uranus.com.br"
+    },
+    "homepage": "https://omnifisco.com.br/conectar-ia",
+    "keywords": [
+        "brazil",
+        "tax",
+        "ncm",
+        "cest",
+        "cclasstrib",
+        "ibs",
+        "cbs",
+        "icms",
+        "reforma-tributaria",
+        "diario-oficial"
+    ],
+    "extensions": {
+        "com.openai": {
+            "interface": {
+                "displayName": "Omnifisco",
+                "shortDescription": "Brazilian tax codes and acts",
+                "longDescription": "Omnifisco answers questions about Brazilian taxes from official sources.\n\nWhat you can ask:\n- Which NCM code fits a product, and what its official description says.\n- Which CEST items (ICMS tax substitution) may apply to an NCM.\n- Which cClassTrib code and IBS and CBS rate reduction the tax reform ties to a product.\n- Which presumed credits exist for IBS and CBS.\n- Which official tax acts mention a word, an act number, an NCM or a company number (CNPJ), and the full text of each one.\n\nIt is meant for accountants, tax teams and companies that sell in Brazil. Every tool only reads, and no account is needed. The official tables and acts are in Portuguese.\n\nLimits: the library does not have every day or every official gazette, and it shows which ones it has. Answers help with analysis and do not replace an accountant or a lawyer.\n\nOmnifisco is a product of Uranus, a technology company from Curitiba, Brazil.",
+                "developerName": "Uranus",
+                "category": "Finance",
+                "capabilities": ["Search tax codes", "Read tax reform rules", "Search official acts"],
+                "websiteURL": "https://omnifisco.com.br",
+                "supportURL": "https://omnifisco.com.br/contato?assunto=suporte",
+                "privacyPolicyURL": "https://omnifisco.com.br/privacidade",
+                "termsOfServiceURL": "https://omnifisco.com.br/termos",
+                "defaultPrompt": [
+                    "Qual o NCM de escova de dentes? Ela tem redução na CBS e no IBS?",
+                    "Quais CEST podem servir para o NCM 8708.29.99?",
+                    "Quais atos do Diário Oficial falam de importação?"
+                ],
+                "brandColor": "#082D71",
+                "brandColorDark": "#AEEDFF",
+                "composerIcon": "./assets/icon.png",
+                "logo": "./assets/icon.png"
+            },
+            "review": {
+                "test_cases": {
+                    "positive": [
+                        {
+                            "description": "Find the NCM of a product and its tax reform rule",
+                            "prompt": "Qual o NCM de escova de dentes? Ela tem redução na CBS e no IBS?",
+                            "tools_triggered": "search_ncm, get_ncm",
+                            "expected_behavior": "Answers NCM 9603.21.00 and a 60% reduction in CBS and IBS, with cClassTrib 200035."
+                        },
+                        {
+                            "description": "Explain a tax classification code",
+                            "prompt": "O que é o cClassTrib 200035 e em quais documentos fiscais ele pode ser usado?",
+                            "tools_triggered": "get_tax_class",
+                            "expected_behavior": "Explains that it covers personal hygiene and cleaning products of Annex VIII of LC 214/2025, with a 60% reduction, and lists NF-e, NFC-e and Duimp."
+                        },
+                        {
+                            "description": "List tax substitution items of an NCM",
+                            "prompt": "Quais CEST podem servir para o NCM 8708.29.99?",
+                            "tools_triggered": "search_cest",
+                            "expected_behavior": "Lists CEST 01.075.00 and 01.090.00 as candidates and says that the product description must also match."
+                        },
+                        {
+                            "description": "Find and read an official act",
+                            "prompt": "Encontre no Diário Oficial da União de 24/12/2026 o Ato Declaratório Executivo Coana nº 168 e resuma.",
+                            "tools_triggered": "search_acts, get_act",
+                            "expected_behavior": "Finds Ato Declaratório Executivo Coana nº 168 of 23 December 2026, published on 24 December 2026, and summarizes that it certifies the companies it lists as Authorized Economic Operators."
+                        },
+                        {
+                            "description": "Say what the library has",
+                            "prompt": "Quais diários oficiais o Omnifisco tem e de quais dias?",
+                            "tools_triggered": "list_coverage",
+                            "expected_behavior": "Lists the sources with their first and last day, and does not claim that days outside them had no publication."
+                        }
+                    ],
+                    "negative": [
+                        {
+                            "description": "Asks for an action that the plugin does not have. Expected: says that Omnifisco only reads tax tables and acts, and issues nothing.",
+                            "prompt": "Emita uma nota fiscal de R$ 500 para o meu cliente."
+                        },
+                        {
+                            "description": "Asks for private data of a company. Expected: says that Omnifisco has only public tables and acts, with no tax debt of a company.",
+                            "prompt": "Mostre quanto a empresa do CNPJ 00.000.000/0001-91 deve de imposto."
+                        },
+                        {
+                            "description": "Asks for the taxes of another country. Expected: does not call Omnifisco, which only covers Brazil.",
+                            "prompt": "Qual é o sales tax da Califórnia?"
+                        }
+                    ]
+                },
+                "commerce": false,
+                "commerce_description": "The plugin sells nothing and takes no payment."
+            },
+            "publication": {
+                "countries": [],
+                "release_notes": "First version: tax tables, tax reform rules and official acts of Brazil.",
+                "translations": {
+                    "pt-BR": {
+                        "subtitle": "Impostos com a fonte oficial",
+                        "description": "O Omnifisco responde perguntas sobre impostos no Brasil com base em fontes oficiais.\n\nO que dá para perguntar:\n- Qual NCM combina com um produto e o que diz a descrição oficial.\n- Quais CEST podem servir para um NCM.\n- Qual cClassTrib e qual redução do IBS e da CBS a reforma liga a um produto.\n- Quais créditos presumidos existem no IBS e na CBS.\n- Quais atos oficiais citam uma palavra, um número de ato, um NCM ou um CNPJ, com o texto de cada um.\n\nFoi feito para contadores, equipes fiscais e empresas que vendem no Brasil. Só lê, e não precisa de conta.\n\nLimites: a base não tem todos os dias nem todos os diários, e mostra quais tem. As respostas ajudam na análise e não substituem o contador ou o advogado.\n\nO Omnifisco é um produto da Uranus, uma empresa de tecnologia de Curitiba."
+                    }
+                }
+            }
+        }
+    }
+}

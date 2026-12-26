@@ -1,0 +1,30 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "br.com.omnifisco/omnifisco",
+    "title": "Omnifisco",
+    "description": "Brazilian tax codes (NCM, CEST, cClassTrib), tax reform rules and official acts. Read only.",
+    "version": "1.0.0",
+    "websiteUrl": "https://omnifisco.com.br/conectar-ia",
+    "remotes": [
+        {
+            "type": "streamable-http",
+            "url": "https://omnifisco.com.br/mcp"
+        }
+    ],
+    "icons": [
+        {
+            "src": "https://omnifisco.com.br/apple-touch-icon.png",
+            "mimeType": "image/png",
+            "sizes": [
+                "180x180"
+            ]
+        },
+        {
+            "src": "https://omnifisco.com.br/favicon.svg",
+            "mimeType": "image/svg+xml",
+            "sizes": [
+                "any"
+            ]
+        }
+    ]
+}

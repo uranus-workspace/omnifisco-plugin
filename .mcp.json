@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "omnifisco": {
+            "type": "http",
+            "url": "https://omnifisco.com.br/mcp"
+        }
+    }
+}

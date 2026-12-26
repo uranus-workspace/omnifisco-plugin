@@ -1,0 +1,25 @@
+{
+    "name": "omnifisco",
+    "version": "1.0.0",
+    "description": "Looks up Brazilian tax codes (NCM, CEST, cClassTrib), the IBS and CBS rules of the tax reform and official government acts, with the source.",
+    "author": {
+        "name": "Uranus",
+        "url": "https://uranus.com.br"
+    },
+    "homepage": "https://omnifisco.com.br/conectar-ia",
+    "keywords": [
+        "brazil",
+        "tax",
+        "ncm",
+        "cest",
+        "cclasstrib",
+        "ibs",
+        "cbs",
+        "icms",
+        "reforma-tributaria",
+        "diario-oficial"
+    ],
+    "displayName": "Omnifisco",
+    "logo": "assets/icon.png",
+    "mcpServers": "./.mcp.json"
+}

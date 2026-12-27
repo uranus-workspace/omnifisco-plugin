@@ -1,7 +1,7 @@
 {
     "name": "omnifisco",
-    "version": "1.0.0",
-    "description": "Looks up Brazilian tax codes (NCM, CEST, cClassTrib), the IBS and CBS rules of the tax reform and official government acts, with the source.",
+    "version": "1.1.0",
+    "description": "Looks up Brazilian tax codes (NCM, CEST, CFOP, CSOSN, CST, cClassTrib, CNAE), the IBS and CBS rules of the tax reform, tax laws and official government acts, with the source.",
     "author": {
         "name": "Uranus",
         "url": "https://uranus.com.br"
@@ -12,6 +12,9 @@
         "tax",
         "ncm",
         "cest",
+        "cfop",
+        "csosn",
+        "cnae",
         "cclasstrib",
         "ibs",
         "cbs",

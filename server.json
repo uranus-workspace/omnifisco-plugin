@@ -15,16 +15,12 @@
         {
             "src": "https://omnifisco.com.br/apple-touch-icon.png",
             "mimeType": "image/png",
-            "sizes": [
-                "180x180"
-            ]
+            "sizes": ["180x180"]
         },
         {
             "src": "https://omnifisco.com.br/favicon.svg",
             "mimeType": "image/svg+xml",
-            "sizes": [
-                "any"
-            ]
+            "sizes": ["any"]
         }
     ]
 }

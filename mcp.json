@@ -3,14 +3,7 @@
     "mcpServers": {
         "omnifisco": {
             "type": "streamable-http",
-            "url": "https://omnifisco.com.br/mcp",
-            "extensions": {
-                "com.openai": {
-                    "auth": {
-                        "type": "none"
-                    }
-                }
-            }
+            "url": "https://omnifisco.com.br/mcp"
         }
     }
 }

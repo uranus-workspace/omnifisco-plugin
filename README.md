@@ -1,6 +1,6 @@
 # Omnifisco plugin
 
-Omnifisco looks up Brazilian tax codes (NCM, CEST, CFOP, CSOSN, CST, cClassTrib, CNAE), the IBS and CBS rules of the tax reform, tax laws and official acts. It connects an AI to the public MCP server at `https://omnifisco.com.br/mcp`. Every tool only reads. ChatGPT and Claude need no account. From 3 January 2027, other programs sign in with a free Omnifisco account or send a key.
+Omnifisco looks up Brazilian tax codes (NCM, CEST, CFOP, CSOSN, CST, cClassTrib, CNAE), the IBS and CBS rules of the tax reform, tax laws and official acts. It connects an AI to the public MCP server at `https://omnifisco.com.br/mcp`. Every tool only reads. From 3 January 2027 it asks everyone to sign in with a free, confirmed Omnifisco account, or to send a key. ChatGPT and Claude open the page to sign in.
 
 ## What to ask
 
@@ -12,7 +12,7 @@ Omnifisco looks up Brazilian tax codes (NCM, CEST, CFOP, CSOSN, CST, cClassTrib,
 ## Install
 
 - Claude, Cursor, Grok Build and VS Code: use the buttons at <https://omnifisco.com.br/conectar-ia>.
-- ChatGPT, Grok and other AIs: add `https://omnifisco.com.br/mcp` as a remote MCP server. Choose no authentication in ChatGPT. The others sign in, or send a [key](https://app.omnifisco.com.br/agentes/chave), from 3 January 2027.
+- ChatGPT, Grok and other AIs: add `https://omnifisco.com.br/mcp` as a remote MCP server. Sign in when the AI asks, or send a [key](https://app.omnifisco.com.br/agentes/chave).
 
 ## Privacy
 
